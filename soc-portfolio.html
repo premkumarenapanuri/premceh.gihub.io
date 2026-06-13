@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Analyst — Cyber Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0E1A;
+      --surface:   #111827;
+      --card:      #1A2035;
+      --border:    #1E2E4A;
+      --green:     #00FF88;
+      --green-dim: #00994D;
+      --red:       #FF3B5C;
+      --blue:      #0D7FFF;
+      --yellow:    #FFB800;
+      --text:      #C8D4E8;
+      --muted:     #5A6A85;
+      --mono:      'Share Tech Mono', monospace;
+      --sans:      'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: #040608;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 0;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .ticker-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      background: var(--red);
+      color: #fff;
+      padding: 1px 8px;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 40s linear infinite;
+      padding-left: 100px;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 48px;
+    }
+    .ticker-item span { color: var(--green); margin-right: 6px; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(10,14,26,0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 30px;
+      z-index: 90;
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--green);
+      letter-spacing: 0.1em;
+    }
+    .nav-logo em { color: var(--muted); font-style: normal; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+    }
+    .pulse-dot {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 40px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .hero-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--green);
+    }
+    .hero-name {
+      font-family: var(--mono);
+      font-size: clamp(38px, 6vw, 68px);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .hero-name .accent { color: var(--green); }
+    .hero-title {
+      font-family: var(--mono);
+      font-size: clamp(16px, 2.5vw, 24px);
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .hero-title .type-cursor {
+      display: inline-block;
+      width: 2px; height: 1em;
+      background: var(--green);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text);
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+      opacity: 0.85;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+    .stat-block {}
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 28px;
+      color: var(--green);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .hero-actions { display: flex; gap: 14px; }
+    .btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #000;
+    }
+    .btn-primary:hover { background: #33ffaa; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--green-dim);
+    }
+    .btn-outline:hover { border-color: var(--green); background: rgba(0,255,136,0.05); }
+
+    /* Terminal window in hero */
+    .hero-terminal {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      background: #060A12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,255,136,0.08), 0 0 0 1px rgba(0,255,136,0.05);
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: #0D1320;
+      border-bottom: 1px solid var(--border);
+    }
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-red { background: #FF5F56; }
+    .t-yellow { background: #FFBD2E; }
+    .t-green { background: #27C93F; }
+    .terminal-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.8;
+      min-height: 280px;
+    }
+    .t-line { display: block; }
+    .t-prompt { color: var(--green); }
+    .t-cmd { color: #fff; }
+    .t-out { color: var(--muted); }
+    .t-val { color: var(--blue); }
+    .t-warn { color: var(--yellow); }
+    .t-ok { color: var(--green); }
+    .t-err { color: var(--red); }
+
+    /* ── SECTION LAYOUT ── */
+    section { padding: 80px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { margin-bottom: 48px; }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--mono);
+      font-size: 28px;
+      color: #fff;
+      font-weight: 400;
+    }
+    .section-title .dim { color: var(--muted); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(0,255,136,0.25);
+      box-shadow: 0 0 20px rgba(0,255,136,0.05);
+    }
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .tag-green { background: rgba(0,255,136,0.1); color: var(--green); }
+    .tag-blue  { background: rgba(13,127,255,0.1); color: var(--blue); }
+    .tag-red   { background: rgba(255,59,92,0.1);  color: var(--red); }
+    .tag-yellow{ background: rgba(255,184,0,0.1);  color: var(--yellow); }
+
+    /* ── CERTS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .cert-card.earned::before { background: var(--green); }
+    .cert-card.in-progress::before { background: var(--yellow); }
+    .cert-card.planned::before { background: var(--muted); }
+    .cert-card:hover { border-color: rgba(0,255,136,0.3); }
+    .cert-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .cert-name {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .cert-org {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .cert-status {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cert-status.earned { color: var(--green); }
+    .cert-status.in-progress { color: var(--yellow); }
+    .cert-status.planned { color: var(--muted); }
+    .cert-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .cert-year {
+      position: absolute;
+      top: 18px; right: 18px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .skill-group {}
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .skill-name {
+      font-size: 13px;
+      color: var(--text);
+    }
+    .skill-bar-wrap {
+      width: 120px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--green-dim), var(--green));
+      transition: width 1s ease;
+    }
+
+    /* ── CURRENT WORK / CASES ── */
+    .cases-list { display: flex; flex-direction: column; gap: 14px; }
+    .case-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      transition: border-color 0.2s;
+    }
+    .case-item:hover { border-color: rgba(0,255,136,0.25); }
+    .case-id {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .case-title {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .case-meta { font-size: 12px; color: var(--muted); }
+    .severity-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .sev-critical { background: rgba(255,59,92,0.15); color: var(--red); border: 1px solid rgba(255,59,92,0.3); }
+    .sev-high     { background: rgba(255,184,0,0.1);  color: var(--yellow); border: 1px solid rgba(255,184,0,0.3); }
+    .sev-medium   { background: rgba(13,127,255,0.1); color: var(--blue); border: 1px solid rgba(13,127,255,0.3); }
+    .sev-low      { background: rgba(0,255,136,0.08); color: var(--green); border: 1px solid rgba(0,255,136,0.2); }
+
+    /* ── THREAT INTEL / NEWS ── */
+    #threatintel { background: var(--surface); }
+    .intel-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .intel-live {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: block;
+    }
+    .news-card:hover {
+      border-color: rgba(0,255,136,0.3);
+      transform: translateY(-2px);
+    }
+    .news-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+    }
+    .news-source {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .news-source-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .news-title {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .news-excerpt {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .news-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .news-time {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .news-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nt-malware  { background: rgba(255,59,92,0.1);  color: var(--red); }
+    .nt-apt      { background: rgba(255,184,0,0.1);  color: var(--yellow); }
+    .nt-vuln     { background: rgba(13,127,255,0.1); color: var(--blue); }
+    .nt-phishing { background: rgba(180,80,255,0.1); color: #B450FF; }
+    .nt-breach   { background: rgba(255,59,92,0.15); color: var(--red); }
+    .nt-patch    { background: rgba(0,255,136,0.08); color: var(--green); }
+    .news-ioc { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+
+    /* Loading state for news */
+    .news-loading {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 6px; bottom: 6px;
+      width: 1px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -29px; top: 5px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      background: var(--bg);
+    }
+    .tl-dot.active { background: var(--green); }
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .tl-role {
+      font-size: 15px;
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .tl-company {
+      font-size: 13px;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .tl-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tl-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── TOOLS / STACK ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .tool-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      transition: border-color 0.2s;
+    }
+    .tool-chip:hover { border-color: var(--blue); }
+    .tool-chip-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .tool-chip-cat {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-intro {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 28px;
+      opacity: 0.8;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 14px; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--green); color: var(--green); }
+    .contact-link-icon { font-size: 16px; }
+    .contact-form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--green);
+    }
+    .form-textarea { min-height: 110px; resize: vertical; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .footer-copy span { color: var(--green); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--green); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px; min-height: auto; }
+      .hero-terminal { display: none; }
+      section { padding: 60px 20px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card.featured { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 14px; text-align: center; }
+      .case-item { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+      .pulse-dot, .live-dot { animation: none; }
+      .hero-scanlines { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- THREAT TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">⚠ LIVE FEED</div>
+  <div class="ticker-track" id="tickerTrack">
+    <!-- Duplicated for seamless loop -->
+    <span class="ticker-item"><span>CVE-2025-0283</span> Critical RCE in Apache HTTP Server — CVSS 9.8 — Patch available</span>
+    <span class="ticker-item"><span>APT41</span> New campaign targeting APAC financial sector — Lateral movement detected</span>
+    <span class="ticker-item"><span>ALERT</span> LockBit 4.0 ransomware variant spotted in the wild — IOCs updated</span>
+    <span class="ticker-item"><span>CVE-2025-1042</span> Microsoft Exchange zero-day actively exploited — Emergency patch</span>
+    <span class="ticker-item"><span>INTEL</span> Phishing campaign mimicking DocuSign — Credential harvesting active</span>
+    <span class="ticker-item"><span>BREACH</span> 2.1M records leaked — Cloud misconfiguration identified as root cause</span>
+    <span class="ticker-item"><span>MALWARE</span> AgentTesla variant with new C2 infrastructure — Detection rules updated</span>
+    <span class="ticker-item"><span>CVE-2025-3311</span> Fortinet VPN auth bypass — Mass exploitation in progress</span>
+    <!-- Duplicate for loop -->
+    <span class="ticker-item"><span>CVE-2025-0283</span> Critical RCE in Apache HTTP Server — CVSS 9.8 — Patch available</span>
+    <span class="ticker-item"><span>APT41</span> New campaign targeting APAC financial sector — Lateral movement detected</span>
+    <span class="ticker-item"><span>ALERT</span> LockBit 4.0 ransomware variant spotted in the wild — IOCs updated</span>
+    <span class="ticker-item"><span>CVE-2025-1042</span> Microsoft Exchange zero-day actively exploited — Emergency patch</span>
+    <span class="ticker-item"><span>INTEL</span> Phishing campaign mimicking DocuSign — Credential harvesting active</span>
+    <span class="ticker-item"><span>BREACH</span> 2.1M records leaked — Cloud misconfiguration identified as root cause</span>
+    <span class="ticker-item"><span>MALWARE</span> AgentTesla variant with new C2 infrastructure — Detection rules updated</span>
+    <span class="ticker-item"><span>CVE-2025-3311</span> Fortinet VPN auth bypass — Mass exploitation in progress</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">// <em>SOC_</em>ANALYST</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#certs">Certifications</a>
+    <a href="#cases">Current Work</a>
+    <a href="#threatintel">Threat Intel</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-status">
+    <div class="pulse-dot"></div>
+    <span id="clock">--:--:-- UTC</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-grid"></div>
+  <div class="hero-scanlines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Security Operations Center Analyst</div>
+    <h1 class="hero-name">
+      <span class="accent">_</span>Your Name<br>Here
+    </h1>
+    <div class="hero-title">
+      <span id="typewriter"></span><span class="type-cursor"></span>
+    </div>
+    <p class="hero-bio">
+      Cybersecurity professional specializing in threat detection, incident response, and security monitoring. 
+      Experienced in analyzing complex attack chains, triaging alerts, and building detection rules across 
+      SIEM platforms. Passionate about threat intelligence and proactive defense.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years in SOC</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Incidents Handled</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">SLA Adherence</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#certs" class="btn btn-primary">View Certifications</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- Terminal window -->
+  <div class="hero-terminal">
+    <div class="terminal-bar">
+      <div class="t-dot t-red"></div>
+      <div class="t-dot t-yellow"></div>
+      <div class="t-dot t-green"></div>
+      <div class="terminal-title">soc-analyst@dashboard:~</div>
+    </div>
+    <div class="terminal-body">
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">whoami</span></span>
+      <span class="t-line t-out">→ <span class="t-val">SOC Analyst L2 | DFIR Specialist</span></span>
+      <span class="t-line">&nbsp;</span>
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">cat current_status.json</span></span>
+      <span class="t-line t-out">{</span>
+      <span class="t-line t-out">&nbsp;&nbsp;"role"&nbsp;&nbsp;&nbsp;: <span class="t-val">"Threat Hunter"</span>,</span>
+      <span class="t-line t-out">&nbsp;&nbsp;"shift"&nbsp;&nbsp;: <span class="t-val">"Active"</span>,</span>
+      <span class="t-line t-out">&nbsp;&nbsp;"alerts" : <span class="t-warn">14 pending triage</span>,</span>
+      <span class="t-line t-out">&nbsp;&nbsp;"sev_p1" : <span class="t-err">2 critical open</span>,</span>
+      <span class="t-line t-out">&nbsp;&nbsp;"tools"  : <span class="t-val">["Splunk","CrowdStrike","Wireshark"]</span></span>
+      <span class="t-line t-out">}</span>
+      <span class="t-line">&nbsp;</span>
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">check_certs --list</span></span>
+      <span class="t-line t-out"><span class="t-ok">✓</span> CompTIA Security+</span>
+      <span class="t-line t-out"><span class="t-ok">✓</span> CEH — Certified Ethical Hacker</span>
+      <span class="t-line t-out"><span class="t-warn">⟳</span> OSCP — In Progress</span>
+      <span class="t-line">&nbsp;</span>
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">_</span><span class="type-cursor" style="background:var(--green);width:8px;height:14px;display:inline-block;vertical-align:middle;"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 01 — certifications</div>
+      <h2 class="section-title">Credentials <span class="dim">& Qualifications</span></h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card earned">
+        <div class="cert-icon">🛡️</div>
+        <div class="cert-year">2023</div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-org">CompTIA</div>
+        <div class="cert-status earned">Earned</div>
+      </div>
+      <div class="cert-card earned">
+        <div class="cert-icon">⚔️</div>
+        <div class="cert-year">2022</div>
+        <div class="cert-name">CEH — Ethical Hacker</div>
+        <div class="cert-org">EC-Council</div>
+        <div class="cert-status earned">Earned</div>
+      </div>
+      <div class="cert-card earned">
+        <div class="cert-icon">🔍</div>
+        <div class="cert-year">2023</div>
+        <div class="cert-name">CompTIA CySA+</div>
+        <div class="cert-org">CompTIA</div>
+        <div class="cert-status earned">Earned</div>
+      </div>
+      <div class="cert-card earned">
+        <div class="cert-icon">🌩️</div>
+        <div class="cert-year">2024</div>
+        <div class="cert-name">AWS Security Specialty</div>
+        <div class="cert-org">Amazon Web Services</div>
+        <div class="cert-status earned">Earned</div>
+      </div>
+      <div class="cert-card in-progress">
+        <div class="cert-icon">💀</div>
+        <div class="cert-year">2025</div>
+        <div class="cert-name">OSCP</div>
+        <div class="cert-org">Offensive Security</div>
+        <div class="cert-status in-progress">In Progress</div>
+      </div>
+      <div class="cert-card planned">
+        <div class="cert-icon">🔐</div>
+        <div class="cert-year">2026</div>
+        <div class="cert-name">CISSP</div>
+        <div class="cert-org">ISC²</div>
+        <div class="cert-status planned">Planned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 02 — skills</div>
+      <h2 class="section-title">Technical <span class="dim">Arsenal</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="card">
+        <div class="skill-group-title">Threat Detection</div>
+        <div class="skill-item">
+          <span class="skill-name">SIEM — Splunk</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">SIEM — Microsoft Sentinel</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">EDR — CrowdStrike Falcon</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">IDS/IPS — Snort / Suricata</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-group-title">Incident Response & DFIR</div>
+        <div class="skill-item">
+          <span class="skill-name">Malware Analysis</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Memory Forensics</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Network Forensics</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Log Analysis</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-group-title">Threat Intelligence</div>
+        <div class="skill-item">
+          <span class="skill-name">MITRE ATT&CK Framework</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">IOC Analysis</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">ThreatConnect / MISP</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Dark Web Monitoring</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT WORK / ACTIVE CASES -->
+<section id="cases">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 03 — active cases</div>
+      <h2 class="section-title">Current <span class="dim">Investigations</span></h2>
+    </div>
+    <div class="cases-list">
+      <div class="case-item">
+        <div class="case-id">INC-2025<br>-0047</div>
+        <div>
+          <div class="case-title">Suspected APT Lateral Movement — Finance Segment</div>
+          <div class="case-meta">Network anomaly • Splunk correlation • 6 endpoints affected • Day 3 of investigation</div>
+        </div>
+        <div class="severity-badge sev-critical">Critical</div>
+      </div>
+      <div class="case-item">
+        <div class="case-id">INC-2025<br>-0051</div>
+        <div>
+          <div class="case-title">Phishing Campaign — Credential Harvesting via Spoofed HR Portal</div>
+          <div class="case-meta">Email gateway alert • 23 targets identified • Containment in progress</div>
+        </div>
+        <div class="severity-badge sev-high">High</div>
+      </div>
+      <div class="case-item">
+        <div class="case-id">INC-2025<br>-0058</div>
+        <div>
+          <div class="case-title">Anomalous DNS Queries to Known C2 Infrastructure</div>
+          <div class="case-meta">DNS exfiltration pattern • CrowdStrike alert • Tuning detection rule</div>
+        </div>
+        <div class="severity-badge sev-high">High</div>
+      </div>
+      <div class="case-item">
+        <div class="case-id">INC-2025<br>-0062</div>
+        <div>
+          <div class="case-title">Excessive Failed Auth — Potential Brute Force on Admin Portal</div>
+          <div class="case-meta">AD lockouts • 500+ attempts in 2hr window • Account temporarily disabled</div>
+        </div>
+        <div class="severity-badge sev-medium">Medium</div>
+      </div>
+      <div class="case-item">
+        <div class="case-id">INC-2025<br>-0064</div>
+        <div>
+          <div class="case-title">Unauthorized USB Device — Data Exfiltration Risk Assessment</div>
+          <div class="case-meta">DLP alert • HR endpoint • User interviewed • Policy review initiated</div>
+        </div>
+        <div class="severity-badge sev-low">Low</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREAT INTEL NEWS -->
+<section id="threatintel">
+  <div class="section-inner">
+    <div class="intel-header-bar">
+      <div>
+        <div class="section-eyebrow">// 04 — threat intelligence</div>
+        <h2 class="section-title">Global <span class="dim">Threat Feed</span></h2>
+      </div>
+      <div class="intel-live">
+        <div class="live-dot"></div>
+        <span>AI-Powered Live Feed</span>
+      </div>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <div class="news-loading">
+        <span class="loading-spinner"></span>
+        Fetching latest threat intelligence...
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:24px;">
+      <button class="btn btn-outline" onclick="loadThreatNews()" id="refreshBtn">
+        ⟳ Refresh Feed
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS / STACK -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 05 — toolbox</div>
+      <h2 class="section-title">Tools <span class="dim">& Platforms</span></h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-chip"><div class="tool-chip-name">Splunk SIEM</div><div class="tool-chip-cat">Log Analysis</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Microsoft Sentinel</div><div class="tool-chip-cat">Cloud SIEM</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">CrowdStrike</div><div class="tool-chip-cat">EDR / XDR</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Wireshark</div><div class="tool-chip-cat">Packet Analysis</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Volatility</div><div class="tool-chip-cat">Memory Forensics</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Autopsy</div><div class="tool-chip-cat">Disk Forensics</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">VirusTotal</div><div class="tool-chip-cat">Threat Intel</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">MISP</div><div class="tool-chip-cat">IOC Platform</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Nmap / Nessus</div><div class="tool-chip-cat">Vulnerability</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Metasploit</div><div class="tool-chip-cat">Pen Testing</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">TheHive</div><div class="tool-chip-cat">Case Management</div></div>
+      <div class="tool-chip"><div class="tool-chip-name">Cortex XSOAR</div><div class="tool-chip-cat">SOAR</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="experience" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 06 — experience</div>
+      <h2 class="section-title">Career <span class="dim">Timeline</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot active"></div>
+        <div class="tl-date">JAN 2024 — PRESENT</div>
+        <div class="tl-role">SOC Analyst L2 — Threat Hunter</div>
+        <div class="tl-company">Your Current Company</div>
+        <div class="tl-desc">Lead threat hunting operations across the enterprise environment. Develop SIEM detection rules, analyze advanced persistent threats, and coordinate incident response. Reduced mean time to detect (MTTD) by 40% through automation and playbook improvements.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">Splunk</span>
+          <span class="tl-tag">CrowdStrike</span>
+          <span class="tl-tag">Threat Hunting</span>
+          <span class="tl-tag">DFIR</span>
+          <span class="tl-tag">MITRE ATT&CK</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JUL 2022 — DEC 2023</div>
+        <div class="tl-role">SOC Analyst L1</div>
+        <div class="tl-company">Previous Company</div>
+        <div class="tl-desc">Monitored security alerts, triaged incidents, and performed initial analysis on 50+ alerts per shift. Coordinated with L2 team on escalations and documented findings in ticketing system. Maintained 99.2% SLA compliance.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">Alert Triage</span>
+          <span class="tl-tag">Incident Response</span>
+          <span class="tl-tag">Microsoft Sentinel</span>
+          <span class="tl-tag">Phishing Analysis</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2018 — 2022</div>
+        <div class="tl-role">B.Tech — Computer Science</div>
+        <div class="tl-company">Your University</div>
+        <div class="tl-desc">Specialized in network security and cryptography. Active member of cybersecurity club, participated in CTF competitions. Final year project on malware behavioral analysis using machine learning.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">CTF</span>
+          <span class="tl-tag">Networking</span>
+          <span class="tl-tag">Python</span>
+          <span class="tl-tag">ML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 07 — contact</div>
+      <h2 class="section-title">Get In <span class="dim">Touch</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="contact-intro">
+          Open to exciting cybersecurity opportunities — SOC leadership roles, threat intelligence, 
+          DFIR consulting, or red/purple team engagements. Let's connect and talk security.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:you@email.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            <span>you@email.com</span>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank">
+            <span class="contact-link-icon">🔗</span>
+            <span>linkedin.com/in/yourprofile</span>
+          </a>
+          <a href="https://github.com/yourhandle" class="contact-link" target="_blank">
+            <span class="contact-link-icon">⌨</span>
+            <span>github.com/yourhandle</span>
+          </a>
+          <a href="https://tryhackme.com/p/yourhandle" class="contact-link" target="_blank">
+            <span class="contact-link-icon">🎯</span>
+            <span>TryHackMe — Top 5%</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about the opportunity..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 <span>SOC_ANALYST</span> — Built with precision, monitored with purpose.</div>
+  <div class="footer-links">
+    <a href="#about">Top</a>
+    <a href="#certs">Certs</a>
+    <a href="#threatintel">Threat Intel</a>
+  </div>
+</footer>
+
+<script>
+  // ── CLOCK ──
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getUTCHours()).padStart(2, '0');
+    const m = String(now.getUTCMinutes()).padStart(2, '0');
+    const s = String(now.getUTCSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = `${h}:${m}:${s} UTC`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // ── TYPEWRITER ──
+  const phrases = [
+    'Threat Hunter',
+    'Incident Responder',
+    'SOC Analyst L2',
+    'SIEM Engineer',
+    'Malware Analyst',
+    'Blue Teamer'
+  ];
+  let pIdx = 0, cIdx = 0, deleting = false;
+  const twEl = document.getElementById('typewriter');
+  function typewrite() {
+    const phrase = phrases[pIdx];
+    if (!deleting) {
+      twEl.textContent = phrase.slice(0, ++cIdx);
+      if (cIdx === phrase.length) { deleting = true; setTimeout(typewrite, 1800); return; }
+    } else {
+      twEl.textContent = phrase.slice(0, --cIdx);
+      if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+    }
+    setTimeout(typewrite, deleting ? 55 : 90);
+  }
+  typewrite();
+
+  // ── THREAT INTELLIGENCE NEWS via Claude AI ──
+  async function loadThreatNews() {
+    const grid = document.getElementById('newsGrid');
+    const btn = document.getElementById('refreshBtn');
+    btn.disabled = true;
+    btn.textContent = '⟳ Fetching...';
+    grid.innerHTML = `<div class="news-loading"><span class="loading-spinner"></span>Fetching latest threat intelligence...</div>`;
+
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 1000,
+          system: `You are a cybersecurity threat intelligence analyst. Output ONLY a valid JSON array, no markdown, no explanation, no extra text. CRITICAL: Do NOT use apostrophes or single quotes inside any string values. Do NOT use double quotes inside string values. Use plain ASCII text only in all string values.`,
+          messages: [{
+            role: "user",
+            content: `Generate 5 cybersecurity threat intelligence news items. Return ONLY a JSON array, nothing else before or after. Use only plain ASCII in string values - no apostrophes, no quotes within strings. Use this exact structure:
+[
+  {
+    "id": "item1",
+    "featured": true,
+    "source": "CISA",
+    "category": "Malware",
+    "title": "headline here",
+    "excerpt": "2-3 sentence technical summary here",
+    "ioc": "CVE-2025-1234 or hash or null",
+    "time": "2 hours ago"
+  }
+]
+Categories must be one of: Malware, APT, Vulnerability, Phishing, Breach, Patch. Only one item should have featured:true.`
+          }]
+        })
+      });
+
+      const data = await response.json();
+      const raw = data.content.map(b => b.text || '').join('');
+
+      // Strip markdown fences
+      let clean = raw.replace(/```json|```/g, '').trim();
+
+      // Extract just the JSON array (find first [ ... ] block)
+      const arrMatch = clean.match(/\[[\s\S]*\]/);
+      if (!arrMatch) throw new Error('No JSON array found in response');
+      clean = arrMatch[0];
+
+      // Fix common issues: unescaped single quotes inside strings are fine,
+      // but unescaped double quotes inside strings break parsing.
+      // Strategy: parse each object's string fields individually with a lenient approach.
+      let items;
+      try {
+        items = JSON.parse(clean);
+      } catch (e) {
+        // Fallback: sanitize by replacing curly/smart quotes and retry
+        clean = clean
+          .replace(/[\u201C\u201D]/g, '"')   // smart double quotes → "
+          .replace(/[\u2018\u2019]/g, "'")   // smart single quotes → '
+          .replace(/\t/g, ' ');              // tabs → spaces
+        // Try to fix unescaped double quotes inside string values using regex
+        // Replace patterns like: "key": "text "word" text" → "key": "text 'word' text"
+        clean = clean.replace(/:(\s*)"((?:[^"\\]|\\.)*)"/g, (match, space, val) => {
+          // re-escape any unescaped internal quotes
+          const fixed = val.replace(/(?<!\\)"/g, '\\"');
+          return `:${space}"${fixed}"`;
+        });
+        items = JSON.parse(clean);
+      }
+      renderNews(items);
+    } catch (err) {
+      console.error(err);
+      grid.innerHTML = `<div class="news-loading" style="color:var(--red)">⚠ Failed to load feed — check API connectivity</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '⟳ Refresh Feed';
+    }
+  }
+
+  function getCatClass(cat) {
+    const map = {
+      'Malware': 'nt-malware', 'APT': 'nt-apt', 'Vulnerability': 'nt-vuln',
+      'Phishing': 'nt-phishing', 'Breach': 'nt-breach', 'Patch': 'nt-patch'
+    };
+    return map[cat] || 'nt-vuln';
+  }
+
+  function renderNews(items) {
+    const grid = document.getElementById('newsGrid');
+    grid.innerHTML = '';
+    items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = item.featured ? 'news-card featured' : 'news-card';
+      card.innerHTML = `
+        <div>
+          <div class="news-source"><span class="news-source-dot"></span>${item.source}</div>
+          <div class="news-title">${item.title}</div>
+          <div class="news-excerpt">${item.excerpt}</div>
+          <div class="news-footer">
+            <span class="news-time">${item.time}</span>
+            <span class="news-tag ${getCatClass(item.category)}">${item.category}</span>
+            ${item.ioc ? `<span class="news-ioc">${item.ioc}</span>` : ''}
+          </div>
+        </div>
+        ${item.featured ? `<div style="color:var(--muted);font-size:48px;opacity:0.15;align-self:center">⚠</div>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // Auto-load on page ready
+  loadThreatNews();
+</script>
+</body>
+</html>
